@@ -1,0 +1,175 @@
+DOCTYPE html
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AskSkido Meta</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #080d19;
+  color: white;
+}
+
+header {
+  padding: 18px;
+  background: #101a30;
+  border-bottom: 1px solid #263653;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo {
+  background: #2463eb;
+  padding: 12px;
+  border-radius: 12px;
+  font-weight: bold;
+}
+
+header h2 {
+  margin: 0;
+  font-size: 19px;
+}
+
+header small {
+  color: #8baaff;
+}
+
+#chat {
+  height: calc(100dvh - 155px);
+  overflow-y: auto;
+  padding: 18px;
+}
+
+.welcome {
+  text-align: center;
+  margin-top: 20vh;
+}
+
+.welcome h1 {
+  font-size: 27px;
+}
+
+.welcome p {
+  color: #9aa9c4;
+}
+
+.message {
+  padding: 13px;
+  margin: 12px 0;
+  border-radius: 13px;
+  max-width: 85%;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.user {
+  background: #2459c9;
+  margin-left: auto;
+}
+
+.ai {
+  background: #18243b;
+  border: 1px solid #2b3b5b;
+}
+
+form {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  padding: 13px;
+  background: #101a30;
+  display: flex;
+  gap: 9px;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid #344767;
+  background: #080d19;
+  color: white;
+  outline: none;
+}
+
+button {
+  background: #2463eb;
+  color: white;
+  border: none;
+  padding: 0 18px;
+  border-radius: 12px;
+  font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">SM</div>
+  <div>
+    <h2>AskSkido Meta</h2>
+    <small>AI Chat Assistant</small>
+  </div>
+</header>
+
+<main id="chat">
+  <div class="welcome" id="welcome">
+    <h1>Welcome to AskSkido Meta 👋</h1>
+    <p>Ask anything. Explore possibilities.</p>
+  </div>
+</main>
+
+<form id="chatForm">
+  <input id="userInput"
+    type="text"
+    placeholder="Message AskSkido Meta..."
+    autocomplete="off"
+    required>
+  <button type="submit">Send</button>
+</form>
+
+<script>
+const form = document.getElementById("chatForm");
+const input = document.getElementById("userInput");
+const chat = document.getElementById("chat");
+const welcome = document.getElementById("welcome");
+
+function addMessage(text, sender) {
+  const message = document.createElement("div");
+  message.className = "message " + sender;
+  message.textContent = text;
+  chat.appendChild(message);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+form.addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const question = input.value.trim();
+  if (!question) return;
+
+  if (welcome) welcome.remove();
+
+  addMessage(question, "user");
+  input.value = "";
+
+  addMessage(
+    "Your message has been received! The AI connection is not set up yet. Stay tuned.",
+    "ai"
+  );
+});
+</script>
+
+</body>
+</html>
